@@ -1,74 +1,49 @@
-// SIS418 - MongoDB Project (Option 2: Clinic Appointment & Medical Services System)
-// Author: Person 1
-// Purpose: Create collections with $jsonSchema validation and required indexes
-//          BEFORE inserting any sample data.
+// Clinic Appointment & Medical Services System (SIS418 - Option 2)
+// Author: Mariam Ehab
+// Run this script before insert_data.js to set up collection schemas and indexes.
 
 db = db.getSiblingDB("clinic_db");
 
-// ============================================================================
-// PART 1: COLLECTION CREATION & SCHEMA VALIDATION ($jsonSchema)
-// ============================================================================
+// 1. Collections & Schema Validation
 
-/**
- * Creates a collection with $jsonSchema validation if it does not exist,
- * or updates the validator if the collection already exists.
- */
-function ensureCollectionWithSchema(collectionName, schema) {
-  const exists = db.getCollectionNames().includes(collectionName);
+function setupCollection(name, schema) {
+  const exists = db.getCollectionNames().includes(name);
 
   if (!exists) {
-    db.createCollection(collectionName, {
+    db.createCollection(name, {
       validator: { $jsonSchema: schema },
       validationLevel: "strict",
       validationAction: "error"
     });
-    print(`[Schema] Created collection '${collectionName}' with validation.`);
+    print(`Created collection: ${name}`);
     return;
   }
 
   db.runCommand({
-    collMod: collectionName,
+    collMod: name,
     validator: { $jsonSchema: schema },
     validationLevel: "strict",
     validationAction: "error"
   });
-  print(`[Schema] Updated validation on existing collection '${collectionName}'.`);
+  print(`Updated schema validator: ${name}`);
 }
 
-const collectionSchemas = {
+const schemas = {
   patients: {
     bsonType: "object",
     required: ["fullName", "email", "phone", "dateOfBirth", "gender"],
     properties: {
-      fullName: {
-        bsonType: "string",
-        description: "Patient full name (required string)."
-      },
+      fullName: { bsonType: "string" },
       email: {
         bsonType: "string",
         pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
-        description: "Unique patient email address (required string)."
+        description: "Must be a valid email format"
       },
-      phone: {
-        bsonType: "string",
-        description: "Patient phone number (required string)."
-      },
-      dateOfBirth: {
-        bsonType: "date",
-        description: "Patient date of birth (required Date)."
-      },
-      gender: {
-        bsonType: "string",
-        description: "Patient gender (required string)."
-      },
-      address: {
-        bsonType: "string",
-        description: "Optional patient address."
-      },
-      createdAt: {
-        bsonType: "date",
-        description: "Optional account creation timestamp."
-      }
+      phone: { bsonType: "string" },
+      dateOfBirth: { bsonType: "date" },
+      gender: { bsonType: "string" },
+      address: { bsonType: "string" },
+      createdAt: { bsonType: "date" }
     }
   },
 
@@ -76,14 +51,8 @@ const collectionSchemas = {
     bsonType: "object",
     required: ["name", "description"],
     properties: {
-      name: {
-        bsonType: "string",
-        description: "Unique medical specialty name (required string)."
-      },
-      description: {
-        bsonType: "string",
-        description: "Specialty description (required string)."
-      }
+      name: { bsonType: "string" },
+      description: { bsonType: "string" }
     }
   },
 
@@ -91,28 +60,18 @@ const collectionSchemas = {
     bsonType: "object",
     required: ["fullName", "email", "phone", "specialtyId"],
     properties: {
-      fullName: {
-        bsonType: "string",
-        description: "Doctor full name (required string)."
-      },
+      fullName: { bsonType: "string" },
       email: {
         bsonType: "string",
         pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
-        description: "Doctor email address (required string)."
+        description: "Must be a valid email format"
       },
-      phone: {
-        bsonType: "string",
-        description: "Doctor phone number (required string)."
-      },
+      phone: { bsonType: "string" },
       specialtyId: {
         bsonType: "objectId",
-        description: "Reference to specialties._id (required ObjectId)."
+        description: "References specialties._id"
       },
-      yearsOfExperience: {
-        bsonType: "number",
-        minimum: 0,
-        description: "Optional years of clinical experience."
-      }
+      yearsOfExperience: { bsonType: "number", minimum: 0 }
     }
   },
 
@@ -122,57 +81,74 @@ const collectionSchemas = {
     properties: {
       patientId: {
         bsonType: "objectId",
-        description: "Reference to exactly one patients._id (required ObjectId)."
+        description: "References patients._id"
       },
       doctorId: {
         bsonType: "objectId",
-        description: "Reference to exactly one doctors._id (required ObjectId)."
+        description: "References doctors._id"
       },
       appointmentDate: {
         bsonType: "date",
-        description: "Appointment date and time (required Date)."
+        description: "Combined date and time of the appointment"
       },
       status: {
         bsonType: "string",
-        enum: ["Scheduled", "Completed", "Cancelled", "No-show"],
-        description: "Appointment status (Scheduled, Completed, Cancelled, or No-show)."
+        enum: ["Scheduled", "Completed", "Cancelled", "No-show"]
       },
       services: {
         bsonType: "array",
-        description: "Embedded medical services provided during the visit.",
         items: {
           bsonType: "object",
           required: ["serviceName", "price"],
           properties: {
-            serviceName: {
-              bsonType: "string",
-              description: "Name of the medical service or procedure."
-            },
-            price: {
-              bsonType: "number",
-              minimum: 0,
-              description: "Service price charged for the visit."
-            },
-            durationMinutes: {
-              bsonType: "number",
-              minimum: 1,
-              description: "Optional duration in minutes."
-            }
+            serviceName: { bsonType: "string" },
+            price: { bsonType: "number", minimum: 0 },
+            durationMinutes: { bsonType: "number", minimum: 1 }
           }
         }
       },
-      notes: {
-        bsonType: "string",
-        description: "Optional clinical or booking notes."
-      }
+      notes: { bsonType: "string" }
     }
   }
 };
 
-for (const [collectionName, schema] of Object.entries(collectionSchemas)) {
-  ensureCollectionWithSchema(collectionName, schema);
+for (const [name, schema] of Object.entries(schemas)) {
+  setupCollection(name, schema);
 }
 
-// ============================================================================
-// PART 2: INDEXES (To be added in the next stage)
-// ============================================================================
+// 2. Indexes
+
+// Prevent duplicate patient accounts by email
+db.patients.createIndex(
+  { email: 1 },
+  { unique: true, name: "idx_patients_email_unique" }
+);
+
+// Prevent double-booking a doctor at the exact same date and time
+db.appointments.createIndex(
+  { doctorId: 1, appointmentDate: 1 },
+  { unique: true, name: "idx_appointments_doctor_date_unique" }
+);
+
+// Speed up patient appointment lookups and chronological sorting
+db.appointments.createIndex(
+  { patientId: 1, appointmentDate: 1 },
+  { name: "idx_appointments_patient_date" }
+);
+
+// Support doctor lookup by specialty and enforce unique specialty names
+db.doctors.createIndex(
+  { specialtyId: 1 },
+  { name: "idx_doctors_specialty" }
+);
+
+db.specialties.createIndex(
+  { name: 1 },
+  { unique: true, name: "idx_specialties_name_unique" }
+);
+
+print("\nActive indexes:");
+["patients", "specialties", "doctors", "appointments"].forEach((col) => {
+  const indexNames = db.getCollection(col).getIndexes().map((idx) => idx.name);
+  print(`- ${col}: ${indexNames.join(", ")}`);
+});
