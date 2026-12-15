@@ -243,7 +243,7 @@ mongosh --file aggregations.js
 
 | Member | Scope | Deliverables |
 | :--- | :--- | :--- |
-| **Person 1** | Schema docs, Indexes, CRUD Queries 1 & 2 | `README.md` (schema/docs), `create_indexes.js`, `queries.js` (Q1–Q2) |
+| **Mariam Ehab** | Schema docs, Indexes, CRUD Queries 1 & 2 | `README.md` (schema/docs), `create_indexes.js`, `queries.js` (Q1–Q2) |
 | **Person 2** | CRUD Queries 3, 4, 5 & 6 | `queries.js` (Q3–Q6) |
 | **Person 3** | Patients & Specialties sample data | `insert_data.js` (`patients`, `specialties`) |
 | **Person 4** | Doctors & Appointments sample data | `insert_data.js` (`doctors`, `appointments`) |
