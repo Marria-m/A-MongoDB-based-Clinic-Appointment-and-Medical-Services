@@ -24,7 +24,7 @@ if (!specialty) {
 }
 
 // Query 2: Find appointments for a specific patient
-const targetPatientEmail = "ahmed.hassan@example.com";
+const targetPatientEmail = "ahmed.mohamed@example.com";
 const patient = db.patients.findOne({ email: targetPatientEmail });
 
 print(`\n--- Query 2: Appointments for '${targetPatientEmail}' ---`);
@@ -102,7 +102,7 @@ if (!patient) {
 }
 // - Query 5: Cancel an upcoming appointment
 {
-  const cancelPatientEmail = "ahmed.hassan@example.com"; // same patient used in Query 2
+  const cancelPatientEmail = "ahmed.mohamed@example.com"; // same patient used in Query 2
 
   print(`\n--- Query 5: Cancel next upcoming appointment of '${cancelPatientEmail}' ---`);
 

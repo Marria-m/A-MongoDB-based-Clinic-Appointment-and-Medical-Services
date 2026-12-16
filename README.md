@@ -245,7 +245,7 @@ mongosh --file aggregations.js
 | :--- | :--- | :--- |
 | **Mariam Ehab** | Schema docs, Indexes, CRUD Queries 1 & 2 | `README.md` (schema/docs), `create_indexes.js`, `queries.js` (Q1–Q2) |
 | **Person 2** | CRUD Queries 3, 4, 5 & 6 | `queries.js` (Q3–Q6) |
-| **Person 3** | Patients & Specialties sample data | `insert_data.js` (`patients`, `specialties`) |
-| **Person 4** | Doctors & Appointments sample data | `insert_data.js` (`doctors`, `appointments`) |
+| **Bassant Tarek** | Patients, Specialties, Doctors & Appointments sample data| `insert_data.js` |
+| **Person 4** |  |  |
 | **Person 5** | Aggregation Pipelines 1 & 2 | `aggregations.js` (P1–P2) |
 | **Person 6** | Aggregation Pipelines 3 & 4 | `aggregations.js` (P3–P4) |
