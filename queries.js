@@ -42,8 +42,8 @@ if (!patient) {
 // Queries 3-6 (Habeba Hossam):
 // - Query 3: Find a doctor's appointments on a specified date
 {
-  const targetDoctorEmail = "dr.smith@example.com"; // <-- use an email from insert_data.js
-  const targetDate = "2026-12-20";                          // <-- use a date that has appointments
+  const targetDoctorEmail = "mahmoud.ibrahim@clinic.com";
+  const targetDate = "2026-12-20";
 
   print(`\n--- Query 3: Appointments of '${targetDoctorEmail}' on ${targetDate} ---`);
 

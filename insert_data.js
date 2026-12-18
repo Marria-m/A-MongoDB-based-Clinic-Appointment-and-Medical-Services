@@ -228,97 +228,108 @@
   const appointmentsData = [
     // Doctor 1 - Cardiology
     {
-      patient: "ahmed.mohamed@example.com",
-      doctor: doctor1,
-      date: "2027-01-04T09:00:00Z",
-      status: "Scheduled",
-      service: "Heart Examination",
-      price: 500,
-      duration: 30,
-      notes: "Regular heart checkup"
-    },
-    {
-      patient: "sara.ali@example.com",
-      doctor: doctor1,
-      date: "2027-01-05T10:00:00Z",
-      status: "Scheduled",
-      service: "ECG Test",
-      price: 350,
-      duration: 20,
-      notes: "Electrocardiogram examination"
-    },
-    {
       patient: "omar.hassan@example.com",
       doctor: doctor1,
-      date: "2027-01-06T11:00:00Z",
+      date: "2026-11-18T11:00:00Z",
       status: "Completed",
-      service: "Blood Pressure Check",
-      price: 200,
-      duration: 15,
+      services: [
+        { serviceName: "Blood Pressure Check", price: 200, durationMinutes: 15 }
+      ],
       notes: "Blood pressure follow-up"
     },
     {
       patient: "mariam.samir@example.com",
       doctor: doctor1,
-      date: "2027-01-07T12:00:00Z",
+      date: "2026-12-15T12:00:00Z",
       status: "Scheduled",
-      service: "Cardiology Consultation",
-      price: 600,
-      duration: 30,
-      notes: "Initial cardiology consultation"
+      services: [
+        { serviceName: "Cardiology Consultation", price: 600, durationMinutes: 30 }
+      ],
+      notes: "Initial cardiology consultation (pending status update)"
+    },
+    {
+      patient: "ahmed.mohamed@example.com",
+      doctor: doctor1,
+      date: "2026-12-20T09:00:00Z",
+      status: "Scheduled",
+      services: [
+        { serviceName: "Heart Examination", price: 500, durationMinutes: 30 },
+        { serviceName: "ECG Test", price: 350, durationMinutes: 20 }
+      ],
+      notes: "Regular heart checkup with ECG"
+    },
+    {
+      patient: "sara.ali@example.com",
+      doctor: doctor1,
+      date: "2026-12-20T11:30:00Z",
+      status: "Scheduled",
+      services: [
+        { serviceName: "ECG Test", price: 350, durationMinutes: 20 }
+      ],
+      notes: "Electrocardiogram examination"
     },
 
     // Doctor 2 - Dermatology
     {
-      patient: "youssef.khaled@example.com",
-      doctor: doctor2,
-      date: "2027-01-04T09:00:00Z",
-      status: "Scheduled",
-      service: "Skin Examination",
-      price: 400,
-      duration: 30,
-      notes: "Skin condition assessment"
-    },
-    {
       patient: "nour.adel@example.com",
       doctor: doctor2,
-      date: "2027-01-05T10:00:00Z",
+      date: "2026-11-22T10:00:00Z",
       status: "Completed",
-      service: "Acne Consultation",
-      price: 450,
-      duration: 30,
+      services: [
+        { serviceName: "Acne Consultation", price: 450, durationMinutes: 30 }
+      ],
       notes: "Acne treatment follow-up"
+    },
+    {
+      patient: "hana.ibrahim@example.com",
+      doctor: doctor2,
+      date: "2026-12-05T12:00:00Z",
+      status: "Cancelled",
+      services: [
+        { serviceName: "Dermatology Consultation", price: 400, durationMinutes: 30 }
+      ],
+      notes: "Appointment cancelled by patient"
+    },
+    {
+      patient: "youssef.khaled@example.com",
+      doctor: doctor2,
+      date: "2026-12-28T09:00:00Z",
+      status: "Scheduled",
+      services: [
+        { serviceName: "Skin Examination", price: 400, durationMinutes: 30 }
+      ],
+      notes: "Skin condition assessment"
     },
     {
       patient: "karim.mostafa@example.com",
       doctor: doctor2,
       date: "2027-01-06T11:00:00Z",
       status: "Scheduled",
-      service: "Hair Consultation",
-      price: 350,
-      duration: 25,
+      services: [
+        { serviceName: "Hair Consultation", price: 350, durationMinutes: 25 }
+      ],
       notes: "Hair and scalp examination"
-    },
-    {
-      patient: "hana.ibrahim@example.com",
-      doctor: doctor2,
-      date: "2027-01-07T12:00:00Z",
-      status: "Cancelled",
-      service: "Dermatology Consultation",
-      price: 400,
-      duration: 30,
-      notes: "Appointment cancelled by patient"
     },
 
     // Doctor 3 - Pediatrics
+    {
+      patient: "omar.hassan@example.com",
+      doctor: doctor3,
+      date: "2026-11-25T11:00:00Z",
+      status: "Completed",
+      services: [
+        { serviceName: "Pediatric Consultation", price: 350, durationMinutes: 30 }
+      ],
+      notes: "General pediatric consultation"
+    },
     {
       patient: "ahmed.mohamed@example.com",
       doctor: doctor3,
       date: "2027-01-04T09:00:00Z",
       status: "Scheduled",
-      service: "Child Health Checkup",
-      price: 300,
-      duration: 30,
+      services: [
+        { serviceName: "Child Health Checkup", price: 300, durationMinutes: 30 }
+      ],
       notes: "Routine pediatric examination"
     },
     {
@@ -326,29 +337,19 @@
       doctor: doctor3,
       date: "2027-01-05T10:00:00Z",
       status: "Scheduled",
-      service: "Vaccination Consultation",
-      price: 250,
-      duration: 20,
+      services: [
+        { serviceName: "Vaccination Consultation", price: 250, durationMinutes: 20 }
+      ],
       notes: "Vaccination schedule review"
-    },
-    {
-      patient: "omar.hassan@example.com",
-      doctor: doctor3,
-      date: "2027-01-06T11:00:00Z",
-      status: "Completed",
-      service: "Pediatric Consultation",
-      price: 350,
-      duration: 30,
-      notes: "General pediatric consultation"
     },
     {
       patient: "mariam.samir@example.com",
       doctor: doctor3,
       date: "2027-01-07T12:00:00Z",
       status: "Scheduled",
-      service: "Growth Assessment",
-      price: 300,
-      duration: 25,
+      services: [
+        { serviceName: "Growth Assessment", price: 300, durationMinutes: 25 }
+      ],
       notes: "Growth and development assessment"
     },
 
@@ -356,91 +357,91 @@
     {
       patient: "youssef.khaled@example.com",
       doctor: doctor4,
-      date: "2027-01-04T09:00:00Z",
+      date: "2026-12-02T09:00:00Z",
       status: "Completed",
-      service: "ECG Test",
-      price: 350,
-      duration: 20,
-      notes: "Follow-up ECG test"
+      services: [
+        { serviceName: "Cardiology Consultation", price: 600, durationMinutes: 30 },
+        { serviceName: "ECG Test", price: 350, durationMinutes: 20 }
+      ],
+      notes: "Follow-up cardiology visit and ECG test"
+    },
+    {
+      patient: "karim.mostafa@example.com",
+      doctor: doctor4,
+      date: "2026-12-08T11:00:00Z",
+      status: "No-show",
+      services: [
+        { serviceName: "Cardiology Consultation", price: 600, durationMinutes: 30 }
+      ],
+      notes: "Patient did not attend"
     },
     {
       patient: "nour.adel@example.com",
       doctor: doctor4,
       date: "2027-01-05T10:00:00Z",
       status: "Scheduled",
-      service: "Heart Examination",
-      price: 500,
-      duration: 30,
+      services: [
+        { serviceName: "Heart Examination", price: 500, durationMinutes: 30 }
+      ],
       notes: "Heart health assessment"
-    },
-    {
-      patient: "karim.mostafa@example.com",
-      doctor: doctor4,
-      date: "2027-01-06T11:00:00Z",
-      status: "No-show",
-      service: "Cardiology Consultation",
-      price: 600,
-      duration: 30,
-      notes: "Patient did not attend"
     },
     {
       patient: "hana.ibrahim@example.com",
       doctor: doctor4,
       date: "2027-01-07T12:00:00Z",
       status: "Scheduled",
-      service: "Blood Pressure Check",
-      price: 200,
-      duration: 15,
+      services: [
+        { serviceName: "Blood Pressure Check", price: 200, durationMinutes: 15 }
+      ],
       notes: "Routine blood pressure check"
     },
 
     // Doctor 5 - Dermatology
     {
-      patient: "ahmed.mohamed@example.com",
-      doctor: doctor5,
-      date: "2027-01-04T09:00:00Z",
-      status: "Scheduled",
-      service: "Skin Examination",
-      price: 400,
-      duration: 30,
-      notes: "General skin examination"
-    },
-    {
       patient: "sara.ali@example.com",
       doctor: doctor5,
-      date: "2027-01-05T10:00:00Z",
+      date: "2026-12-10T10:00:00Z",
       status: "Completed",
-      service: "Acne Consultation",
-      price: 450,
-      duration: 30,
-      notes: "Acne treatment review"
+      services: [
+        { serviceName: "Skin Examination", price: 400, durationMinutes: 30 },
+        { serviceName: "Acne Consultation", price: 450, durationMinutes: 30 }
+      ],
+      notes: "Skin checkup and acne treatment review"
+    },
+    {
+      patient: "ahmed.mohamed@example.com",
+      doctor: doctor5,
+      date: "2027-01-04T14:00:00Z",
+      status: "Scheduled",
+      services: [
+        { serviceName: "Skin Examination", price: 400, durationMinutes: 30 }
+      ],
+      notes: "General skin examination"
     },
     {
       patient: "omar.hassan@example.com",
       doctor: doctor5,
       date: "2027-01-06T11:00:00Z",
       status: "Scheduled",
-      service: "Hair Consultation",
-      price: 350,
-      duration: 25,
+      services: [
+        { serviceName: "Hair Consultation", price: 350, durationMinutes: 25 }
+      ],
       notes: "Scalp examination"
     },
     {
       patient: "mariam.samir@example.com",
       doctor: doctor5,
-      date: "2027-01-07T12:00:00Z",
+      date: "2027-01-07T15:00:00Z",
       status: "Scheduled",
-      service: "Dermatology Consultation",
-      price: 400,
-      duration: 30,
+      services: [
+        { serviceName: "Dermatology Consultation", price: 400, durationMinutes: 30 }
+      ],
       notes: "Follow-up dermatology consultation"
     }
   ];
 
   const appointmentDocuments = appointmentsData.map(a => {
-    const patientId = db.patients.findOne({
-      email: a.patient
-    })._id;
+    const patientId = patientIds[a.patient];
 
     if (!patientId) {
       throw new Error("Patient not found: " + a.patient);
@@ -451,11 +452,7 @@
       doctorId: a.doctor,
       appointmentDate: new Date(a.date),
       status: a.status,
-      services: [{
-        serviceName: a.service,
-        price: a.price,
-        durationMinutes: a.duration
-      }],
+      services: a.services,
       notes: a.notes
     };
   });
@@ -468,7 +465,7 @@
     appointmentDocuments
   );
 
-  print("Appointments inserted: " + result.insertedIds.length);
+  print("Appointments inserted: " + Object.keys(result.insertedIds).length);
   print("Total appointments: " + db.appointments.countDocuments());
 
   if (db.appointments.countDocuments() !== 20) {

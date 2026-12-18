@@ -206,7 +206,7 @@ Indexes are created **before** data insertion to guarantee constraint enforcemen
 
 1. **Patient Visit History:**
    - **Purpose:** Produce each patient's complete visit history with appointment dates, doctor names, and services received.
-   - **Stages:** `$lookup` (join `appointments` -> `doctors` and `patients`), `$unwind`, `$project`, `$sort`.
+   - **Stages:** `$lookup` (join `patients` -> `appointments` and `doctors`), `$unwind`, `$sort` (visit dates ascending), `$group` (by patient with `visits` array and `totalVisits`), `$sort` (by `patientName`).
 2. **Doctor Workload:**
    - **Purpose:** Count the total number of appointments assigned to each doctor.
    - **Stages:** `$group` (by `doctorId` with `$sum: 1`), `$lookup` (enrich with `doctors` details), `$project`, `$sort` (descending by appointment count).
@@ -244,7 +244,7 @@ mongosh --file aggregations.js
 | Member | Scope | Deliverables |
 | :--- | :--- | :--- |
 | **Mariam Ehab** | Schema docs, Indexes, CRUD Queries 1 & 2 | `README.md` (schema/docs), `create_indexes.js`, `queries.js` (Q1–Q2) |
-| **Person 2** | CRUD Queries 3, 4, 5 & 6 | `queries.js` (Q3–Q6) |
+| **Habeba Hossam** | CRUD Queries 3, 4, 5 & 6 | `queries.js` (Q3–Q6) |
 | **Bassant Tarek** | Patients, Specialties, Doctors & Appointments sample data| `insert_data.js` |
 | **Person 4** |  |  |
 | **Person 5** | Aggregation Pipelines 1 & 2 | `aggregations.js` (P1–P2) |
