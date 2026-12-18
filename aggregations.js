@@ -41,3 +41,41 @@ db.patients.aggregate([
   // sort patints by name
   { $sort: { patientName: 1 } }
 ]).forEach(printjson);
+
+// Pipeline 2 – Doctor Workload
+print("\n--- Pipeline 2: Doctor Workload ---");
+
+db.appointments.aggregate([
+  // Group appointments by doctorId and count total appointments per doctor
+  {
+    $group: {
+      _id: "$doctorId",
+      totalAppointments: { $sum: 1 }
+    }
+  },
+
+  // Enrich each doctor group with doctor details from doctors collection
+  {
+    $lookup: {
+      from: "doctors",
+      localField: "_id",
+      foreignField: "_id",
+      as: "doctor"
+    }
+  },
+  { $unwind: "$doctor" },
+
+  // Shape final output fields
+  {
+    $project: {
+      _id: 0,
+      doctorId: "$_id",
+      doctorName: "$doctor.fullName",
+      email: "$doctor.email",
+      totalAppointments: 1
+    }
+  },
+
+  // Sort by highest workload first, then alphabetically by doctor name
+  { $sort: { totalAppointments: -1, doctorName: 1 } }
+]).forEach(printjson);
