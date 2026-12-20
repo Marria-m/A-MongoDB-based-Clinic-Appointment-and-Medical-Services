@@ -212,10 +212,10 @@ Indexes are created **before** data insertion to guarantee constraint enforcemen
    - **Stages:** `$group` (by `doctorId` with `$sum: 1`), `$lookup` (enrich with `doctors` details), `$project`, `$sort` (descending by appointment count).
 3. **Appointment Status Report:**
    - **Purpose:** Summarize clinic appointment counts grouped by status (`Scheduled`, `Completed`, `Cancelled`, `No-show`).
-   - **Stages:** `$group` (by `status` with `$sum: 1`), `$project`, `$sort`.
+   - **Stages:** `$group` (by `status`, count via `$sum: 1` as `totalAppointments`), `$project` (rename `_id` to `status` and suppress `_id`), `$sort` (descending by `totalAppointments`, then ascending by `status`).
 4. **Service Revenue Report:**
-   - **Purpose:** Calculate how many times each medical service was provided and its total generated revenue.
-   - **Stages:** `$match` (exclude `Cancelled` / `No-show` or analyze provided services as designed), `$unwind` (`$services`), `$group` (by `services.serviceName`, count via `$sum: 1`, revenue via `$sum: "$services.price"`), `$project`, `$sort` (descending by total revenue).
+   - **Purpose:** Calculate how many times each medical service was actually provided and its total realized revenue.
+   - **Stages:** `$match` (`status: "Completed"` to exclude `Cancelled`, `No-show`, and future `Scheduled` visits), `$unwind` (`$services`), `$group` (by `services.serviceName`, count via `$sum: 1` as `timesProvided`, revenue via `$sum: "$services.price"` as `totalRevenue`), `$project` (rename `_id` to `serviceName` and suppress `_id`), `$sort` (descending by `totalRevenue`, then `timesProvided`, then ascending by `serviceName`).
 
 ---
 
@@ -248,4 +248,4 @@ mongosh --file aggregations.js
 | **Bassant Tarek** | Patients, Specialties, Doctors & Appointments sample data| `insert_data.js` |
 | **Person 4** |  |  |
 | **Person 5** | Aggregation Pipelines 1 & 2 | `aggregations.js` (P1–P2) |
-| **Person 6** | Aggregation Pipelines 3 & 4 | `aggregations.js` (P3–P4) |
+| **Rawda (Person 6)** | Aggregation Pipelines 3 & 4 | `aggregations.js` (P3–P4) |
