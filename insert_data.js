@@ -573,19 +573,5 @@
   print("Valid appointment statuses: " +
     (invalidStatuses === 0 ? "PASS" : "FAIL"));
 
-  // ============================================================
-  // 6. DISPLAY RECORDS
-  // ============================================================
-
-  print("\n========== DOCTORS ==========");
-
-  db.doctors.find().forEach(printjson);
-
-  print("\n========== APPOINTMENTS ==========");
-
-  db.appointments.find()
-    .sort({ appointmentDate: 1 })
-    .forEach(printjson);
-
   print("\n========== SCRIPT FINISHED ==========");
 }
