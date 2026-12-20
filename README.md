@@ -209,7 +209,7 @@ Indexes are created **before** data insertion to guarantee constraint enforcemen
    - **Stages:** `$lookup` (join `patients` -> `appointments` and `doctors`), `$unwind`, `$sort` (visit dates ascending), `$group` (by patient with `visits` array and `totalVisits`), `$sort` (by `patientName`).
 2. **Doctor Workload:**
    - **Purpose:** Count the total number of appointments assigned to each doctor.
-   - **Stages:** `$group` (by `doctorId` with `$sum: 1`), `$lookup` (enrich with `doctors` details), `$project`, `$sort` (descending by appointment count).
+   - **Stages:** `$group` (by `doctorId`, count via `$sum: 1` as `totalAppointments`), `$lookup` (enrich with `doctors` details), `$unwind` (`$doctor`), `$project` (suppress `_id`, expose `doctorId`, `doctorName`, `email`, `totalAppointments`), `$sort` (descending by `totalAppointments`, then ascending by `doctorName`).
 3. **Appointment Status Report:**
    - **Purpose:** Summarize clinic appointment counts grouped by status (`Scheduled`, `Completed`, `Cancelled`, `No-show`).
    - **Stages:** `$group` (by `status`, count via `$sum: 1` as `totalAppointments`), `$project` (rename `_id` to `status` and suppress `_id`), `$sort` (descending by `totalAppointments`, then ascending by `status`).
@@ -246,6 +246,6 @@ mongosh --file aggregations.js
 | **Mariam Ehab** | Schema docs, Indexes, CRUD Queries 1 & 2 | `README.md` (schema/docs), `create_indexes.js`, `queries.js` (Q1–Q2) |
 | **Habeba Hossam** | CRUD Queries 3, 4, 5 & 6 | `queries.js` (Q3–Q6) |
 | **Bassant Tarek** | Patients, Specialties, Doctors & Appointments sample data| `insert_data.js` |
-| **Person 4** |  |  |
-| **Person 5** | Aggregation Pipelines 1 & 2 | `aggregations.js` (P1–P2) |
+| **Doha Yasser (Person 4)** | Aggregation Pipeline 1 – Patient Visit History | `aggregations.js` (P1) |
+| **Rahma Bahgat (Person 5)** | Aggregation Pipeline 2 – Doctor Workload; sample data date alignment, Query 3 doctor filter fix & README docs | `aggregations.js` (P2), `insert_data.js`, `queries.js` (Q3), `README.md` |
 | **Rawda (Person 6)** | Aggregation Pipelines 3 & 4 | `aggregations.js` (P3–P4) |
