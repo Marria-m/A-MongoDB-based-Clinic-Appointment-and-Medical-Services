@@ -246,6 +246,6 @@ mongosh --file aggregations.js
 | **Mariam Ehab** | Schema docs, Indexes, CRUD Queries 1 & 2 | `README.md` (schema/docs), `create_indexes.js`, `queries.js` (Q1–Q2) |
 | **Habeba Hossam** | CRUD Queries 3, 4, 5 & 6 | `queries.js` (Q3–Q6) |
 | **Bassant Tarek** | Patients, Specialties, Doctors & Appointments sample data| `insert_data.js` |
-| **Doha Yasser (Person 4)** | Aggregation Pipeline 1 – Patient Visit History | `aggregations.js` (P1) |
-| **Rahma Bahgat (Person 5)** | Aggregation Pipeline 2 – Doctor Workload; sample data date alignment, Query 3 doctor filter fix & README docs | `aggregations.js` (P2), `insert_data.js`, `queries.js` (Q3), `README.md` |
-| **Rawda (Person 6)** | Aggregation Pipelines 3 & 4 | `aggregations.js` (P3–P4) |
+| **Doha Yasser** | Aggregation Pipeline 1 – Patient Visit History | `aggregations.js` (P1) |
+| **Rahma Bahgat** | Aggregation Pipeline 2 – Doctor Workload; sample data date alignment, Query 3 doctor filter fix & README docs | `aggregations.js` (P2), `insert_data.js`, `queries.js` (Q3), `README.md` |
+| **Rawda Raafat** | Aggregation Pipelines 3 & 4 | `aggregations.js` (P3–P4) |
